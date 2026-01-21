@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta SAP S/4HANA - Performance y Pain Points</title>
+    <link rel="stylesheet" href="survey-styles.css">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- EmailJS se inicializa desde survey-script.js con las credenciales configuradas -->
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="survey-header">
+            <h1>Encuesta SAP S/4HANA</h1>
+            <p class="subtitle">Performance, Usabilidad y Pain Points</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text"><span id="currentSection">1</span> de <span id="totalSections">10</span> secciones completadas</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="section-nav" id="sectionNav">
+            <button class="nav-btn active" data-section="user-info">1. Usuario</button>
+            <button class="nav-btn" data-section="mm">2. MM</button>
+            <button class="nav-btn" data-section="pp">3. PP</button>
+            <button class="nav-btn" data-section="sd">4. SD</button>
+            <button class="nav-btn" data-section="fico">5. FI/CO</button>
+            <button class="nav-btn" data-section="qm">6. QM</button>
+            <button class="nav-btn" data-section="wm">7. WM</button>
+            <button class="nav-btn" data-section="pm">8. PM</button>
+            <button class="nav-btn" data-section="mes">9. MES</button>
+            <button class="nav-btn" data-section="general">10. General</button>
+        </nav>
+
+        <!-- Form -->
+        <form id="surveyForm">
+            
+            <!-- SECTION 1: User Information -->
+            <section class="survey-section active" id="user-info">
+                <h2>Información del Usuario</h2>
+                
+                <div class="form-group">
+                    <label for="nombre">Nombre (Opcional)</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeId">Employee ID <span class="required">*</span></label>
+                    <input type="text" id="employeeId" name="employeeId" required placeholder="EMP001">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="tu.email@empresa.com">
+                    <small class="info-text">Se enviará una copia de tus respuestas a este correo</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="departamento">Departamento <span class="required">*</span></label>
+                    <select id="departamento" name="departamento" required>
+                        <option value="">Selecciona...</option>
+                        <option value="Production">Production</option>
+                        <option value="Quality">Quality</option>
+                        <option value="Warehouse">Warehouse</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Purchasing">Purchasing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Finance">Finance</option>
+                        <option value="IT">IT</option>
+                        <option value="Management">Management</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="planta">Planta/Location <span class="required">*</span></label>
+                    <select id="planta" name="planta" required>
+                        <option value="">Selecciona...</option>
+                        <option value="Missouri Plant">Missouri Plant</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="turno">Turno <span class="required">*</span></label>
+                    <select id="turno" name="turno" required>
+                        <option value="">Selecciona...</option>
+                        <option value="Day">Day</option>
+                        <option value="Night">Night</option>
+                        <option value="Rotating">Rotating</option>
+                        <option value="Administrative">Administrative (no shift)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rol">Rol Principal <span class="required">*</span></label>
+                    <select id="rol" name="rol" required>
+                        <option value="">Selecciona...</option>
+                        <option value="Operator">Operator</option>
+                        <option value="Supervisor">Supervisor</option>
+                        <option value="Coordinator">Coordinator</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Analyst">Analyst</option>
+                        <option value="Specialist">Specialist</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="experienciaSAP">Años de experiencia con SAP <span class="required">*</span></label>
+                    <select id="experienciaSAP" name="experienciaSAP" required>
+                        <option value="">Selecciona...</option>
+                        <option value="<6 months"><6 months</option>
+                        <option value="6-12 months">6-12 months</option>
+                        <option value="1-2 years">1-2 years</option>
+                        <option value=">2 years">>2 years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="anosEmpresa">Años en la empresa <span class="required">*</span></label>
+                    <select id="anosEmpresa" name="anosEmpresa" required>
+                        <option value="">Selecciona...</option>
+                        <option value="<1 year"><1 year</option>
+                        <option value="1-3 years">1-3 years</option>
+                        <option value="3-5 years">3-5 years</option>
+                        <option value="5-10 years">5-10 years</option>
+                        <option value=">10 years">>10 years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Módulo(s) SAP que usas principalmente <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="modulos" value="MM"> MM (Materials Management)</label>
+                        <label><input type="checkbox" name="modulos" value="PP"> PP (Production Planning)</label>
+                        <label><input type="checkbox" name="modulos" value="SD"> SD (Sales & Distribution)</label>
+                        <label><input type="checkbox" name="modulos" value="FI/CO"> FI/CO (Finance/Controlling)</label>
+                        <label><input type="checkbox" name="modulos" value="QM"> QM (Quality Management)</label>
+                        <label><input type="checkbox" name="modulos" value="WM"> WM/EWM (Warehouse Management)</label>
+                        <label><input type="checkbox" name="modulos" value="PM"> PM (Plant Maintenance)</label>
+                        <label><input type="checkbox" name="modulos" value="MES"> MES Integration</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="frecuenciaUso">Frecuencia de uso de SAP <span class="required">*</span></label>
+                    <select id="frecuenciaUso" name="frecuenciaUso" required>
+                        <option value="">Selecciona...</option>
+                        <option value="Varias veces por hora">Varias veces por hora</option>
+                        <option value="Varias veces por día">Varias veces por día</option>
+                        <option value="Diariamente">Diariamente</option>
+                        <option value="Semanalmente">Semanalmente</option>
+                        <option value="Ocasionalmente">Ocasionalmente</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="idioma">Idioma preferido <span class="required">*</span></label>
+                    <select id="idioma" name="idioma" required>
+                        <option value="">Selecciona...</option>
+                        <option value="Español">Español</option>
+                        <option value="English">English</option>
+                        <option value="Ambos">Ambos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailDestinatario">Email para recibir respuestas <span class="required">*</span></label>
+                    <input type="email" id="emailDestinatario" name="emailDestinatario" required
+                           placeholder="tu-email@empresa.com"
+                           value="">
+                    <small class="form-hint">Este email recibirá un correo con todas tus respuestas al completar la encuesta</small>
+                </div>
+            </section>
+
+            <!-- Module sections will be dynamically shown based on selected modules -->
+            <!-- MM Section -->
+            <section class="survey-section module-section" id="mm" data-module="MM">
+                <h2>MM - Materials Management</h2>
+                <p class="module-description">Evalúa las siguientes sub-actividades del módulo MM</p>
+                
+                <!-- Performance Sub-activities -->
+                <div class="module-subsection">
+                    <h3>Performance de Sub-actividades</h3>
+                    <p class="scale-info">Escala: 1 (Crítico) - 5 (Excelente)</p>
+                    
+                    <div class="rating-group">
+                        <label>Creación/modificación de requisiciones de compra (ME51N/ME52N)</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="mm_me51n" value="1" id="mm_me51n_1"><label for="mm_me51n_1">1</label>
+                            <input type="radio" name="mm_me51n" value="2" id="mm_me51n_2"><label for="mm_me51n_2">2</label>
+                            <input type="radio" name="mm_me51n" value="3" id="mm_me51n_3"><label for="mm_me51n_3">3</label>
+                            <input type="radio" name="mm_me51n" value="4" id="mm_me51n_4"><label for="mm_me51n_4">4</label>
+                            <input type="radio" name="mm_me51n" value="5" id="mm_me51n_5"><label for="mm_me51n_5">5</label>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>Aprobación workflow de purchase requisitions</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="mm_approval" value="1" id="mm_approval_1"><label for="mm_approval_1">1</label>
+                            <input type="radio" name="mm_approval" value="2" id="mm_approval_2"><label for="mm_approval_2">2</label>
+                            <input type="radio" name="mm_approval" value="3" id="mm_approval_3"><label for="mm_approval_3">3</label>
+                            <input type="radio" name="mm_approval" value="4" id="mm_approval_4"><label for="mm_approval_4">4</label>
+                            <input type="radio" name="mm_approval" value="5" id="mm_approval_5"><label for="mm_approval_5">5</label>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>Creación y modificación de purchase orders (ME21N/ME22N)</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="mm_me21n" value="1" id="mm_me21n_1"><label for="mm_me21n_1">1</label>
+                            <input type="radio" name="mm_me21n" value="2" id="mm_me21n_2"><label for="mm_me21n_2">2</label>
+                            <input type="radio" name="mm_me21n" value="3" id="mm_me21n_3"><label for="mm_me21n_3">3</label>
+                            <input type="radio" name="mm_me21n" value="4" id="mm_me21n_4"><label for="mm_me21n_4">4</label>
+                            <input type="radio" name="mm_me21n" value="5" id="mm_me21n_5"><label for="mm_me21n_5">5</label>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>Goods receipt posting (MIGO)</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="mm_migo" value="1" id="mm_migo_1"><label for="mm_migo_1">1</label>
+                            <input type="radio" name="mm_migo" value="2" id="mm_migo_2"><label for="mm_migo_2">2</label>
+                            <input type="radio" name="mm_migo" value="3" id="mm_migo_3"><label for="mm_migo_3">3</label>
+                            <input type="radio" name="mm_migo" value="4" id="mm_migo_4"><label for="mm_migo_4">4</label>
+                            <input type="radio" name="mm_migo" value="5" id="mm_migo_5"><label for="mm_migo_5">5</label>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>Consulta de stock disponible (MMBE, MB52)</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="mm_stock" value="1" id="mm_stock_1"><label for="mm_stock_1">1</label>
+                            <input type="radio" name="mm_stock" value="2" id="mm_stock_2"><label for="mm_stock_2">2</label>
+                            <input type="radio" name="mm_stock" value="3" id="mm_stock_3"><label for="mm_stock_3">3</label>
+                            <input type="radio" name="mm_stock" value="4" id="mm_stock_4"><label for="mm_stock_4">4</label>
+                            <input type="radio" name="mm_stock" value="5" id="mm_stock_5"><label for="mm_stock_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Information Availability -->
+                <div class="module-subsection">
+                    <h3>Disponibilidad de Información</h3>
+                    
+                    <div class="form-group">
+                        <label>¿Puedes acceder fácilmente a la información necesaria para completar tus tareas diarias en MM?</label>
+                        <select name="mm_info_diaria">
+                            <option value="">Selecciona...</option>
+                            <option value="Sí">Sí</option>
+                            <option value="Parcialmente">Parcialmente</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Puedes ver rápidamente el stock disponible real de un material?</label>
+                        <select name="mm_info_stock">
+                            <option value="">Selecciona...</option>
+                            <option value="Sí">Sí</option>
+                            <option value="Parcialmente">Parcialmente</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pain Points -->
+                <div class="module-subsection">
+                    <h3>Pain Points - MM</h3>
+                    <p class="info-text">Selecciona todos los problemas que has experimentado</p>
+                    
+                    <div class="checkbox-group">
+                        <h4>Pain Points Conocidos:</h4>
+                        <label><input type="checkbox" name="mm_pp" value="Inventory discrepancies"> Inventory discrepancies entre SAP y physical count frecuentes</label>
+                        <label><input type="checkbox" name="mm_pp" value="Stock transfers delay"> Stock transfers entre plantas toman demasiado tiempo</label>
+                        <label><input type="checkbox" name="mm_pp" value="Purchase requisitions stuck"> Purchase requisitions quedan stuck en approval workflow</label>
+                        <label><input type="checkbox" name="mm_pp" value="Goods receipt errors"> Goods receipt posting errors requieren correcciones manuales</label>
+                        <label><input type="checkbox" name="mm_pp" value="Vendor master data"> Vendor master data incompleto o desactualizado</label>
+                        <label><input type="checkbox" name="mm_pp" value="MRP incorrect orders"> MRP genera planned orders innecesarios o incorrectos</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <h4>Pain Points Típicos de Industria de Acero:</h4>
+                        <label><input type="checkbox" name="mm_pp" value="Scrap tracking"> Tracking de heats/lots de scrap metal es complicado</label>
+                        <label><input type="checkbox" name="mm_pp" value="Scrap traceability"> Trazabilidad de material desde scrap hasta producto final deficiente</label>
+                        <label><input type="checkbox" name="mm_pp" value="Scrap grades"> Gestión de diferentes grades de scrap en inventory</label>
+                    </div>
+
+                    <!-- Pain Point Details (shown when pain points selected) -->
+                    <div id="mm_pp_details" class="pain-point-details" style="display:none;">
+                        <h4>Detalles de Pain Points Seleccionados</h4>
+                        <div id="mm_pp_details_content"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mm_pp_additional">Pain Points Adicionales (texto libre)</label>
+                        <textarea id="mm_pp_additional" name="mm_pp_additional" rows="3" placeholder="Describe cualquier otro problema..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Similar sections for other modules (PP, SD, FI/CO, QM, WM, PM, MES) -->
+            <!-- For brevity, I'll create a template structure that can be expanded -->
+            
+            <!-- PP Section (similar structure) -->
+            <section class="survey-section module-section" id="pp" data-module="PP">
+                <h2>PP - Production Planning</h2>
+                <p class="module-description">Evalúa las siguientes sub-actividades del módulo PP</p>
+                
+                <div class="module-subsection">
+                    <h3>Performance de Sub-actividades</h3>
+                    <p class="scale-info">Escala: 1 (Crítico) - 5 (Excelente)</p>
+                    
+                    <div class="rating-group">
+                        <label>Revisión y análisis de resultados MRP (MD04, MD05)</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="pp_mrp" value="1" id="pp_mrp_1"><label for="pp_mrp_1">1</label>
+                            <input type="radio" name="pp_mrp" value="2" id="pp_mrp_2"><label for="pp_mrp_2">2</label>
+                            <input type="radio" name="pp_mrp" value="3" id="pp_mrp_3"><label for="pp_mrp_3">3</label>
+                            <input type="radio" name="pp_mrp" value="4" id="pp_mrp_4"><label for="pp_mrp_4">4</label>
+                            <input type="radio" name="pp_mrp" value="5" id="pp_mrp_5"><label for="pp_mrp_5">5</label>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>Integración de confirmaciones desde MES/AVEVA</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="pp_mes" value="1" id="pp_mes_1"><label for="pp_mes_1">1</label>
+                            <input type="radio" name="pp_mes" value="2" id="pp_mes_2"><label for="pp_mes_2">2</label>
+                            <input type="radio" name="pp_mes" value="3" id="pp_mes_3"><label for="pp_mes_3">3</label>
+                            <input type="radio" name="pp_mes" value="4" id="pp_mes_4"><label for="pp_mes_4">4</label>
+                            <input type="radio" name="pp_mes" value="5" id="pp_mes_5"><label for="pp_mes_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-subsection">
+                    <h3>Pain Points - PP</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="pp_pp" value="MES delays"> MES integration con SAP tiene delays en data synchronization</label>
+                        <label><input type="checkbox" name="pp_pp" value="Production confirmations"> Production confirmations desde MES no fluyen en tiempo real</label>
+                        <label><input type="checkbox" name="pp_pp" value="Backflushing"> Backflushing de componentes genera discrepancias de inventory</label>
+                        <label><input type="checkbox" name="pp_pp" value="Heat numbers"> Heat numbers no se generan/rastrean correctamente en SAP</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SD Section -->
+            <section class="survey-section module-section" id="sd" data-module="SD">
+                <h2>SD - Sales & Distribution</h2>
+                <p class="module-description">Evalúa las siguientes sub-actividades del módulo SD</p>
+                
+                <div class="module-subsection">
+                    <h3>Performance de Sub-actividades</h3>
+                    <div class="rating-group">
+                        <label>Creación de sales orders (VA01)</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="sd_va01" value="1" id="sd_va01_1"><label for="sd_va01_1">1</label>
+                            <input type="radio" name="sd_va01" value="2" id="sd_va01_2"><label for="sd_va01_2">2</label>
+                            <input type="radio" name="sd_va01" value="3" id="sd_va01_3"><label for="sd_va01_3">3</label>
+                            <input type="radio" name="sd_va01" value="4" id="sd_va01_4"><label for="sd_va01_4">4</label>
+                            <input type="radio" name="sd_va01" value="5" id="sd_va01_5"><label for="sd_va01_5">5</label>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>Creación de freight orders</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="sd_freight" value="1" id="sd_freight_1"><label for="sd_freight_1">1</label>
+                            <input type="radio" name="sd_freight" value="2" id="sd_freight_2"><label for="sd_freight_2">2</label>
+                            <input type="radio" name="sd_freight" value="3" id="sd_freight_3"><label for="sd_freight_3">3</label>
+                            <input type="radio" name="sd_freight" value="4" id="sd_freight_4"><label for="sd_freight_4">4</label>
+                            <input type="radio" name="sd_freight" value="5" id="sd_freight_5"><label for="sd_freight_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-subsection">
+                    <h3>Pain Points - SD</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="sd_pp" value="Freight order manual"> Freight order creation no fluye automáticamente desde delivery</label>
+                        <label><input type="checkbox" name="sd_pp" value="Billing delays"> Billing document posting delays causan problemas con customers</label>
+                        <label><input type="checkbox" name="sd_pp" value="ATP check"> ATP check no refleja inventory real disponible</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FI/CO Section -->
+            <section class="survey-section module-section" id="fico" data-module="FI/CO">
+                <h2>FI/CO - Finance/Controlling</h2>
+                <p class="module-description">Evalúa las siguientes sub-actividades del módulo FI/CO</p>
+                
+                <div class="module-subsection">
+                    <h3>Performance de Sub-actividades</h3>
+                    <div class="rating-group">
+                        <label>Payment proposal runs (F110)</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="fico_f110" value="1" id="fico_f110_1"><label for="fico_f110_1">1</label>
+                            <input type="radio" name="fico_f110" value="2" id="fico_f110_2"><label for="fico_f110_2">2</label>
+                            <input type="radio" name="fico_f110" value="3" id="fico_f110_3"><label for="fico_f110_3">3</label>
+                            <input type="radio" name="fico_f110" value="4" id="fico_f110_4"><label for="fico_f110_4">4</label>
+                            <input type="radio" name="fico_f110" value="5" id="fico_f110_5"><label for="fico_f110_5">5</label>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>Lockbox processing</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="fico_lockbox" value="1" id="fico_lockbox_1"><label for="fico_lockbox_1">1</label>
+                            <input type="radio" name="fico_lockbox" value="2" id="fico_lockbox_2"><label for="fico_lockbox_2">2</label>
+                            <input type="radio" name="fico_lockbox" value="3" id="fico_lockbox_3"><label for="fico_lockbox_3">3</label>
+                            <input type="radio" name="fico_lockbox" value="4" id="fico_lockbox_4"><label for="fico_lockbox_4">4</label>
+                            <input type="radio" name="fico_lockbox" value="5" id="fico_lockbox_5"><label for="fico_lockbox_5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-subsection">
+                    <h3>Pain Points - FI/CO</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="fico_pp" value="Payment timing"> Payment proposal runs no sincronizan con horario de Treasury processing</label>
+                        <label><input type="checkbox" name="fico_pp" value="Lockbox failures"> Lockbox payments failing y necesitando reprocessing manual</label>
+                        <label><input type="checkbox" name="fico_pp" value="Month-end close"> Month-end close toma más tiempo del esperado</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QM, WM, PM, MES sections (similar structure, abbreviated for space) -->
+            <section class="survey-section module-section" id="qm" data-module="QM">
+                <h2>QM - Quality Management</h2>
+                <p class="module-description">Evalúa las siguientes sub-actividades del módulo QM</p>
+                <div class="module-subsection">
+                    <h3>Performance de Sub-actividades</h3>
+                    <div class="rating-group">
+                        <label>Mill Test Reports (MTR) creation</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="qm_mtr" value="1" id="qm_mtr_1"><label for="qm_mtr_1">1</label>
+                            <input type="radio" name="qm_mtr" value="2" id="qm_mtr_2"><label for="qm_mtr_2">2</label>
+                            <input type="radio" name="qm_mtr" value="3" id="qm_mtr_3"><label for="qm_mtr_3">3</label>
+                            <input type="radio" name="qm_mtr" value="4" id="qm_mtr_4"><label for="qm_mtr_4">4</label>
+                            <input type="radio" name="qm_mtr" value="5" id="qm_mtr_5"><label for="qm_mtr_5">5</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="survey-section module-section" id="wm" data-module="WM">
+                <h2>WM/EWM - Warehouse Management</h2>
+                <p class="module-description">Evalúa las siguientes sub-actividades del módulo WM</p>
+                <div class="module-subsection">
+                    <h3>Performance de Sub-actividades</h3>
+                    <div class="rating-group">
+                        <label>Picking execution</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="wm_picking" value="1" id="wm_picking_1"><label for="wm_picking_1">1</label>
+                            <input type="radio" name="wm_picking" value="2" id="wm_picking_2"><label for="wm_picking_2">2</label>
+                            <input type="radio" name="wm_picking" value="3" id="wm_picking_3"><label for="wm_picking_3">3</label>
+                            <input type="radio" name="wm_picking" value="4" id="wm_picking_4"><label for="wm_picking_4">4</label>
+                            <input type="radio" name="wm_picking" value="5" id="wm_picking_5"><label for="wm_picking_5">5</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="survey-section module-section" id="pm" data-module="PM">
+                <h2>PM - Plant Maintenance</h2>
+                <p class="module-description">Evalúa las siguientes sub-actividades del módulo PM</p>
+                <div class="module-subsection">
+                    <h3>Performance de Sub-actividades</h3>
+                    <div class="rating-group">
+                        <label>Preventive maintenance scheduling (IP10)</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="pm_ip10" value="1" id="pm_ip10_1"><label for="pm_ip10_1">1</label>
+                            <input type="radio" name="pm_ip10" value="2" id="pm_ip10_2"><label for="pm_ip10_2">2</label>
+                            <input type="radio" name="pm_ip10" value="3" id="pm_ip10_3"><label for="pm_ip10_3">3</label>
+                            <input type="radio" name="pm_ip10" value="4" id="pm_ip10_4"><label for="pm_ip10_4">4</label>
+                            <input type="radio" name="pm_ip10" value="5" id="pm_ip10_5"><label for="pm_ip10_5">5</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="survey-section module-section" id="mes" data-module="MES">
+                <h2>MES/AVEVA Integration</h2>
+                <p class="module-description">Evalúa la integración con sistemas MES</p>
+                <div class="module-subsection">
+                    <h3>Performance de Sub-actividades</h3>
+                    <div class="rating-group">
+                        <label>Production data flow MES → SAP</label>
+                        <div class="rating-scale">
+                            <input type="radio" name="mes_flow" value="1" id="mes_flow_1"><label for="mes_flow_1">1</label>
+                            <input type="radio" name="mes_flow" value="2" id="mes_flow_2"><label for="mes_flow_2">2</label>
+                            <input type="radio" name="mes_flow" value="3" id="mes_flow_3"><label for="mes_flow_3">3</label>
+                            <input type="radio" name="mes_flow" value="4" id="mes_flow_4"><label for="mes_flow_4">4</label>
+                            <input type="radio" name="mes_flow" value="5" id="mes_flow_5"><label for="mes_flow_5">5</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: General Questions -->
+            <section class="survey-section" id="general">
+                <h2>Preguntas Generales</h2>
+                
+                <div class="form-group">
+                    <label>Nivel general de satisfacción con SAP S/4HANA (1-5)</label>
+                    <div class="rating-scale">
+                        <input type="radio" name="satisfaccion" value="1" id="sat_1"><label for="sat_1">1 - Muy insatisfecho</label>
+                        <input type="radio" name="satisfaccion" value="2" id="sat_2"><label for="sat_2">2 - Insatisfecho</label>
+                        <input type="radio" name="satisfaccion" value="3" id="sat_3"><label for="sat_3">3 - Neutral</label>
+                        <input type="radio" name="satisfaccion" value="4" id="sat_4"><label for="sat_4">4 - Satisfecho</label>
+                        <input type="radio" name="satisfaccion" value="5" id="sat_5"><label for="sat_5">5 - Muy satisfecho</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="training">¿El training recibido fue suficiente?</label>
+                    <select id="training" name="training">
+                        <option value="">Selecciona...</option>
+                        <option value="Sí">Sí</option>
+                        <option value="Parcial">Parcial</option>
+                        <option value="No">No</option>
+                        <option value="No aplica">No aplica</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cuánto tiempo adicional inviertes diariamente debido a issues/workarounds de SAP?</label>
+                    <select name="tiempo_perdido">
+                        <option value="">Selecciona...</option>
+                        <option value="Ninguno">Ninguno</option>
+                        <option value="0-15 min">0-15 min</option>
+                        <option value="15-30 min">15-30 min</option>
+                        <option value="30-60 min">30-60 min</option>
+                        <option value="1-2 hrs">1-2 hrs</option>
+                        <option value=">2 hrs">>2 hrs</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Performance del sistema (velocidad/responsiveness) (1-5)</label>
+                    <div class="rating-scale">
+                        <input type="radio" name="performance_sistema" value="1" id="perf_1"><label for="perf_1">1 - Muy lento</label>
+                        <input type="radio" name="performance_sistema" value="2" id="perf_2"><label for="perf_2">2 - Lento</label>
+                        <input type="radio" name="performance_sistema" value="3" id="perf_3"><label for="perf_3">3 - Aceptable</label>
+                        <input type="radio" name="performance_sistema" value="4" id="perf_4"><label for="perf_4">4 - Rápido</label>
+                        <input type="radio" name="performance_sistema" value="5" id="perf_5"><label for="perf_5">5 - Muy rápido</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nps">Net Promoter Score - ¿Qué tan probable es que recomiendes el sistema SAP actual a un nuevo empleado? (1-5)</label>
+                    <div class="rating-scale">
+                        <input type="radio" name="nps" value="1" id="nps_1"><label for="nps_1">1 - Definitivamente no</label>
+                        <input type="radio" name="nps" value="2" id="nps_2"><label for="nps_2">2 - Probablemente no</label>
+                        <input type="radio" name="nps" value="3" id="nps_3"><label for="nps_3">3 - Neutral</label>
+                        <input type="radio" name="nps" value="4" id="nps_4"><label for="nps_4">4 - Probablemente sí</label>
+                        <input type="radio" name="nps" value="5" id="nps_5"><label for="nps_5">5 - Definitivamente sí</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mejora_prioritaria">Si tuvieras presupuesto ilimitado, ¿cuál sería LA ÚNICA mejora que implementarías primero?</label>
+                    <textarea id="mejora_prioritaria" name="mejora_prioritaria" rows="3" placeholder="Describe la mejora más importante..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="comentarios">Comentarios adicionales / Sugerencias</label>
+                    <textarea id="comentarios" name="comentarios" rows="4" placeholder="Comentarios adicionales..."></textarea>
+                </div>
+            </section>
+
+            <!-- Navigation Buttons -->
+            <div class="form-navigation">
+                <button type="button" id="prevBtn" class="nav-button" onclick="changeSection(-1)">← Anterior</button>
+                <button type="button" id="saveBtn" class="nav-button secondary" onclick="saveProgress()">💾 Guardar Progreso</button>
+                <button type="button" id="nextBtn" class="nav-button" onclick="changeSection(1)">Siguiente →</button>
+                <button type="submit" id="submitBtn" class="nav-button primary" style="display:none;">✅ Enviar Encuesta</button>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message" style="display:none;">
+            <h2>¡Gracias por completar la encuesta!</h2>
+            <p id="successText">Tus respuestas han sido guardadas.</p>
+            <div id="emailStatus" style="margin: 20px 0; padding: 15px; border-radius: 6px; display: none;"></div>
+            <div class="success-actions">
+                <button onclick="downloadData()" class="nav-button">📥 Descargar Respuestas (JSON)</button>
+                <button onclick="downloadCSV()" class="nav-button">📊 Descargar Respuestas (CSV)</button>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Enviando encuesta...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="survey-script.js"></script>
+</body>
+</html>
+
